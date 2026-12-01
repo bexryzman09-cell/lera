@@ -1,0 +1,323 @@
+/* Все цвета ниже — переменные. script.js пересчитывает их из выбранного RGB. */
+:root {
+  color-scheme: dark;
+  --bg: #17131f;
+  --glow: rgba(124, 92, 255, 0.3);
+  --pick: rgb(124, 92, 255);
+  --accent: rgb(124, 92, 255);
+  --on-accent: #ffffff;
+  --text: #f4f1fb;
+  --muted: #b9b2c9;
+  --line: rgba(244, 241, 251, 0.28);
+  --font-head: "Unbounded", "Onest", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--text);
+  background: var(--bg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+/* фон со свечением выбранного цвета */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(120% 80% at 15% 0%, var(--glow), transparent 60%), var(--bg);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 640px;
+  margin: 0 auto;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 22px)
+    calc(env(safe-area-inset-right, 0px) + 22px)
+    calc(env(safe-area-inset-bottom, 0px) + 28px)
+    calc(env(safe-area-inset-left, 0px) + 22px);
+}
+
+/* прогресс */
+.progress {
+  display: flex;
+  gap: 8px;
+  height: 8px;
+  margin-bottom: clamp(20px, 5vh, 48px);
+}
+
+.progress i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--line);
+  transition: width 0.3s, background 0.3s;
+}
+
+.progress i.done {
+  background: var(--accent);
+  opacity: 0.55;
+}
+
+.progress i.now {
+  width: 28px;
+  background: var(--accent);
+}
+
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 5vh;
+}
+
+.step {
+  animation: rise 0.35s ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+h1 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.65rem, 6.2vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 label {
+  cursor: text;
+}
+
+.hint {
+  max-width: 46ch;
+  margin: 0 0 1.6rem;
+  color: var(--muted);
+}
+
+/* большой круг с выбранным цветом */
+.swatch {
+  width: clamp(120px, 38vw, 200px);
+  aspect-ratio: 1;
+  margin-bottom: 1.6rem;
+  border-radius: 50%;
+  background: var(--pick);
+  box-shadow:
+    0 0 0 6px var(--bg),
+    0 0 0 8px var(--line),
+    0 18px 60px -10px var(--pick);
+}
+
+.swatch--small {
+  width: 96px;
+}
+
+/* ползунки RGB */
+.slider {
+  display: grid;
+  grid-template-columns: 5.6rem 1fr 2.4rem;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.7rem;
+}
+
+.slider span {
+  color: var(--muted);
+}
+
+.slider output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 99px;
+  background: var(--track);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 10px;
+  border-radius: 99px;
+  background: var(--track);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  margin-top: -9px;
+  border: 4px solid var(--bg);
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 0 0 2px var(--line);
+}
+
+input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 4px solid var(--bg);
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 0 0 2px var(--line);
+}
+
+.hex {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* текстовые поля */
+.field {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0 0.6rem;
+  border: 0;
+  border-bottom: 2px solid var(--accent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: clamp(1.25rem, 4.6vw, 1.6rem);
+  resize: none;
+}
+
+.field::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.field:focus {
+  outline: none;
+  box-shadow: 0 2px 0 0 var(--accent);
+}
+
+/* кнопки */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 1.8rem;
+}
+
+.btn {
+  appearance: none;
+  min-height: 52px;
+  padding: 0 1.8rem;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn--ghost {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--text);
+}
+
+/* «Да» растёт с каждой попыткой нажать «Нет» */
+.yes {
+  transform: scale(var(--grow, 1));
+  transform-origin: left center;
+  transition: transform 0.25s;
+}
+
+.yes:active {
+  transform: scale(calc(var(--grow, 1) * 0.97));
+}
+
+/* «Нет» после первой попытки становится fixed и бегает по экрану */
+.btn--run {
+  position: fixed;
+  z-index: 20;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: left 0.22s cubic-bezier(0.3, 1.4, 0.5, 1), top 0.22s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.spacer {
+  display: inline-block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
